@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan siłowy</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5fb;--card:#fff;--tx:#1c2040;--mu:#5a6080;--ac:#5b3fd6;--pr:#e0682f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14162a;--card:#1f2240;--tx:#eceefa;--mu:#a9aecd;--ac:#a794ff;--pr:#ff9a62}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:24px 16px}
+h1{font-size:2.4rem;line-height:1.1;margin:0 0 8px}h2{margin:36px 0 4px}h3{margin:8px 0 2px;font-size:1.05rem}
+p{margin:4px 0;color:var(--mu)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+button{font:inherit;padding:8px 16px;border-radius:20px;border:2px solid var(--ac);background:none;color:var(--tx);cursor:pointer}
+button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+article{background:var(--card);border-radius:14px;padding:12px}
+svg{width:100%;fill:none;stroke:var(--tx);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+b{color:var(--ac)}li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Plan siłowy na 3 dni</h1>
+<p>Pośladki, ramiona, brzuch i mocna, proporcjonalna sylwetka.</p>
+<nav id="nav"></nav>
+<section id="day"></section>
+<h2>Zasady</h2>
+<ul>
+<li>Rozgrzewka 8 minut: marsz lub skakanka, krążenia, 15 przysiadów, 10 mostków.</li>
+<li>Pierwsze 3–4 tygodnie to nauka techniki: lekki ciężar lub sam gryf. Bez sprawdzania maksów.</li>
+<li>W każdej serii zostaw w zapasie 2–3 powtórzenia. Gdy zrobisz górny zakres we wszystkich seriach z dobrą techniką, dołóż trochę (1–2,5 kg).</li>
+<li>Przerwy 60–120 sekund. Przy sztandze ktoś asekuruje, przy wyciskaniu zawsze.</li>
+<li>Jedz normalnie i regularnie, bez diet i odchudzania. Organizm jeszcze rośnie. Śpij 8–10 godzin.</li>
+<li>Ból w stawie lub plecach oznacza przerwanie ćwiczenia. Jeśli nie mija, idź do lekarza lub fizjoterapeuty.</li>
+</ul>
+<h2>Czego się spodziewać</h2>
+<p>Pierwszy przyrost siły widać po kilku tygodniach, zmiany w sylwetce po 3–6 miesiącach. Ćwiczenia nie powiększają piersi, ale wzmacniają mięśnie pod nimi i poprawiają postawę. Talii nie da się wyszczuplić miejscowo. Widoczny „sześciopak” zależy głównie od budowy i ilości tkanki tłuszczowej, więc celem niech będzie silny brzuch.</p>
+</main>
+<script>
+// poza: głowa, bark, łokieć, dłoń, biodro, kolano, stopa, [kolano2, stopa2]
+const s=t=>t.split(' ').map(Number);
+const stand='100 22 100 36 101 52 102 68 100 68 101 89 100 110';
+const A={
+hip:['42 62 55 72 70 82 85 92 90 98 120 76 128 110','40 62 55 72 72 72 88 70 90 74 125 74 128 110','bench','p'],
+squat:['100 22 100 36 110 50 116 40 100 68 102 89 100 110','105 44 98 56 110 70 116 60 80 88 108 88 100 110','','h'],
+rdl:[stand,'135 52 122 56 122 74 122 92 86 70 100 89 100 110','','h'],
+split:['100 22 100 36 101 52 102 68 100 66 115 88 120 110 90 88 70 108','100 40 100 54 101 70 102 86 100 84 125 88 120 110 90 106 66 102','','h'],
+bridge:['42 102 56 105 72 108 88 108 98 106 122 82 135 110','42 102 56 105 72 108 88 108 96 86 125 80 135 110','',''],
+bench:['55 70 70 74 85 88 80 66 115 76 140 76 145 110','55 70 70 74 74 54 76 36 115 76 140 76 145 110','flat','h'],
+row:['135 52 122 56 122 74 122 90 86 70 100 89 100 110','135 52 122 56 104 54 110 70 86 70 100 89 100 110','','h'],
+ohp:['100 22 100 36 112 50 112 32 100 68 101 89 100 110','100 22 100 36 108 20 104 4 100 68 101 89 100 110','','h'],
+curl:[stand,'100 22 100 36 101 54 114 40 100 68 101 89 100 110','','h'],
+push:['150 68 137 76 137 93 137 110 95 90 70 100 45 110','152 90 139 96 122 96 137 110 96 102 70 106 45 110','',''],
+plank:['152 88 138 94 138 110 156 110 96 99 70 104 45 110','152 86 138 93 138 110 156 110 96 96 70 103 45 110','',''],
+bug:['50 102 65 105 65 87 65 70 110 105 110 80 135 80 110 80 135 80','50 102 65 105 48 92 32 82 110 105 135 96 160 100 110 80 135 80','',''],
+rev:['50 102 65 105 80 108 95 108 110 105 130 80 150 95','50 102 65 105 80 108 95 108 102 90 85 65 108 62','','']};
+const D={
+"Sobota: pośladki i nogi":["U chłopaka, sztanga i hantle",[
+["Hip thrust","4 × 8–12","hip","Łopatki na ławce, broda lekko w dół. Na górze mocno ściśnij pośladki.","Ławka oparta stabilnie, na biodrach miękka podkładka."],
+["Przysiad goblet","3 × 8–12","squat","Hantel przy klatce, pięty na ziemi, kolana w kierunku palców."],
+["Martwy ciąg rumuński","3 × 8–12","rdl","Biodra w tył, plecy proste, ciężar blisko nóg."],
+["Przysiad w wykroku","3 × 10 na nogę","split","Schodź pionowo, przednia stopa cała na ziemi."],
+["Plank","3 × 20–40 s","plank","Brzuch i pośladki napięte, biodra w linii."]]],
+"Niedziela: góra i brzuch":["U chłopaka, ławka i hantle",[
+["Wyciskanie hantli leżąc","3 × 8–12","bench","Łokcie pod kątem ok. 45° od tułowia."],
+["Wiosłowanie hantlem","3 × 10–12","row","Ciągnij łokieć do biodra, plecy nieruchome. Możesz oprzeć się o ławkę."],
+["Wyciskanie nad głowę","3 × 8–12","ohp","Brzuch napięty, nie wyginaj lędźwi."],
+["Uginanie ramion","2 × 10–15","curl","Łokcie przy tułowiu, bez bujania."],
+["Odwrotne spięcia","3 × 8–15","rev","Podwiń miednicę, nie machaj nogami."],
+["Dead bug","3 × 8 na stronę","bug","Lędźwie dociśnięte do podłogi, ruch powolny."]]],
+"Środa: w domu":["Bez sprzętu. Zamiast ciężaru może być plecak z butelkami",[
+["Mostek biodrowy","3 × 15–20","bridge","Zatrzymaj się 2 sekundy na górze."],
+["Przysiad w wykroku","3 × 10 na nogę","split","Możesz przytrzymać się krzesła."],
+["Martwy ciąg z plecakiem","3 × 12–15","rdl","Biodra w tył, plecy proste."],
+["Pompki","3 × 6–12","push","Na początek z rękami o blat lub z kolan."],
+["Dead bug","3 × 8 na stronę","bug","Oddychaj, lędźwie przy podłodze."],
+["Plank","3 × 20–40 s","plank","Skończ, gdy biodra zaczynają opadać."]]]};
+const nav=document.getElementById('nav'),day=document.getElementById('day');let live=[];
+function show(k){
+ [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+ const [info,ex]=D[k];
+ day.innerHTML=`<h2>${k}</h2><p>${info}</p><div class="g">`+ex.map(e=>`<article><svg viewBox="0 0 200 120" role="img" aria-label="Animacja: ${e[0]}"></svg><h3>${e[0]}</h3><b>${e[1]}</b><p>${e[3]} ${e[4]||''}</p></article>`).join('')+'</div>';
+ live=[...day.querySelectorAll('svg')].map((el,i)=>[el,A[ex[i][2]]]);
+}
+function draw(el,[a,b,prop,w],t){
+ const q=s(b),p=s(a).map((v,i)=>v+(q[i]-v)*t),L=(...i)=>'M'+i.map(j=>p[j]+' '+p[j+1]).join('L');
+ let h='<path stroke-width="2" opacity=".35" d="M10 113H190"/>';
+ if(prop==='bench')h+='<path opacity=".4" d="M30 77H62V110M34 77V110"/>';
+ if(prop==='flat')h+='<path opacity=".4" d="M48 81H124M58 81V110M114 81V110"/>';
+ h+=`<path d="${L(2,8,10,12)}${L(8,0)}${L(8,2,4,6)}${p.length>14?L(8,14,16):''}"/><circle cx="${p[0]}" cy="${p[1]}" r="8" fill="var(--card)"/>`;
+ if(w){const i=w==='p'?8:6;h+=`<circle cx="${p[i]}" cy="${p[i+1]}" r="7" stroke="var(--pr)" fill="var(--pr)"/>`}
+ el.innerHTML=h;
+}
+Object.keys(D).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);nav.append(b)});
+show(Object.keys(D)[0]);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function f(now){live.forEach(([el,a])=>draw(el,a,still?1:(1-Math.cos((now||0)/550))/2));requestAnimationFrame(f)})();
+</script>
+</body>
+</html>
